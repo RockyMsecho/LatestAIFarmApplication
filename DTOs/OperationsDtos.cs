@@ -1,0 +1,28 @@
+namespace FarmManagement.API.DTOs;
+public record CropVarietyDto(string Crop,string Variety,string? Notes);
+public record CropPlantingDto(string Crop,string Field,DateTime Planted,DateTime ExpectedHarvest,string? Stage,int? InitialCount=null);
+public record CropActivityDto(string Type,string Text,string Who,string? Crop=null,DateTime? EventDate=null,int? InventoryItemId=null,decimal? InventoryQuantity=null,int? PlantingId=null,int? ZoneId=null);
+public record CropObservationDto(string Field,string Text,string Severity,string Who,string? Crop=null,DateTime? EventDate=null);
+public record HarvestDto(string Crop,string Field,DateTime Date,decimal Quantity,string Unit);
+public record LivestockBatchDto(string Name,string Size,string Purpose,string Stage,int? InitialCount=null);
+public record LivestockHealthDto(string Batch,string Text,string Who);
+public record VaccinationDto(string Batch,string Vaccine,DateTime Due);
+public record LivestockLogDto(string Type,string Text,string Who);
+public record LivestockProductionDto(string Batch,string Metric,string Value,DateTime Date);
+public record LivestockBreedingDto(string Batch,string Event,DateTime Date,string? Notes);
+public record InventoryItemDto(string Item,string Category,decimal Quantity,string Unit,decimal Reorder);
+public record InventoryUsageDto(string? Item,decimal Quantity,string? Unit,string UsedFor,string Who,int? InventoryItemId=null,string? RelatedModule=null,int? RelatedRecordId=null,DateTime? Date=null,int? ZoneId=null);
+public record InventoryMovementDto(int InventoryItemId,string Type,decimal Quantity,DateTime Date,string? Reference,string? Notes);
+public record CropLifecycleEventDto(int PlantingId,string Action,int Quantity,DateTime Date,string? Reason,decimal? Yield,string? YieldUnit,string Who);
+public record LivestockCountEventDto(int BatchId,string Action,int Quantity,DateTime Date,string? Destination,string? Notes,string Who);
+public record LivestockFeedUsageDto(int BatchId,int InventoryItemId,decimal Quantity,DateTime Date,string UsedFor,string Who);
+public record PurchaseReceiveDto(int PurchaseId,int InventoryItemId,decimal Quantity,DateTime Date,string? Notes);
+
+public record SupplierDto(string Name,string Contact,string Category);
+public record PurchaseLogDto(string Type,string Text,string Who);
+public record OperatingCostDto(DateTime Date,string Category,string Description,decimal Amount);
+public record FarmTaskDto(string Title,string? Link,string Assignee,string Priority,DateTime Deadline);
+public record TaskStatusDto(string Status);
+public record ReverseTransactionDto(string Reason);
+public record FarmFieldDto(string Name,string? Size,string? Crop,string? Stage);
+public record FarmAssetDto(string Name,string Type,string Location);
